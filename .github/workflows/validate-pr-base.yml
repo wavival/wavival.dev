@@ -1,7 +1,7 @@
 name: Validate PR base
 
-# Thin caller. Logic in lumina-w/agents (shared-validate-pr-base.yml).
-# lumina-w/agents must stay public: GitHub does not let a repo outside an
+# Thin caller. Logic in lumina-w/engineering-standards (shared-validate-pr-base.yml).
+# lumina-w/engineering-standards must stay public: GitHub does not let a repo outside an
 # organization call that organization's private repos' reusable workflows.
 on:
   pull_request:
@@ -13,4 +13,6 @@ permissions:
 
 jobs:
   validate-base:
-    uses: lumina-w/agents/.github/workflows/shared-validate-pr-base.yml@v4
+    uses: lumina-w/engineering-standards/.github/workflows/shared-validate-pr-base.yml@v1.11.2
+    with:
+      runner-label: ubuntu-latest

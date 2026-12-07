@@ -2,3 +2,5 @@ dist/
 node_modules/
 .astro/
 package-lock.json
+.agents/
+.claude/shared-git-flow.md

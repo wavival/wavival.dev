@@ -241,11 +241,12 @@ feature/*, fix/*, chore/*  ->  dev  ->  stg  ->  main
 - `main` is production, `stg` is staging, and `dev` is the integration branch.
 - Work branches target `dev` through pull requests.
 - Promotions are only `dev` to `stg` and `stg` to `main`, always with merge commits. `stg` to `main` is merged only by the owner. Because each promotion merge commit lands only on the base branch, a direct head can show as behind; the only allowed alternative head is a branch whose tree is identical to `dev` (or `stg`), which keeps the base-branch check passing.
-- `auto-merge-dev.yml` enables auto-merge on every non-draft PR into `dev` from a `feature/`, `fix/` or `chore/` branch (merge commit, source branch deleted), and the merge waits for the required checks.
+- `auto-merge-dev.yml` enables auto-merge (merge commit) on every non-draft PR into `dev` from a branch of this repo, through the shared workflow of `lumina-w/engineering-standards` and the automerge App; the merge waits for the required checks, and a PR that changes CI or automation also waits for the owner's review (`.github/CODEOWNERS`).
+- `promote-dev-to-stg.yml` opens or reuses the `dev` to `stg` PR every day at 05:00 Colombia time and merges it once the required checks pass.
 - `delete-merged-branches.yml` deletes, every 12 hours or on demand with `dry_run`, the branches of PRs merged into `dev`.
 - `release.yml` is run by hand to tag and publish a version, see [`docs/RELEASING.md`](./docs/RELEASING.md).
 - Conventional Commit messages follow `type(scope): message`.
-- Automated checks include commit title and message validation, quality, Playwright, Lighthouse, internal links, Gitleaks, and pull-request base validation.
+- Automated checks include commit title and message validation, quality, Playwright, Lighthouse, internal links, Gitleaks, and pull-request base validation. The `ci / gate` job passes only when every `ci.yml` job passed; it is the baseline check that the branch protection of `lumina-w/engineering-standards` (repo-sync, `personal_repos`) requires.
 - Vercel configuration, redirects, security headers, and cache policies live in [`vercel.json`](./vercel.json).
 
 ## Deployment

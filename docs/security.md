@@ -89,7 +89,7 @@ Inline scripts (theme, navigation loader, bundled module scripts such as the on-
 - Gitleaks scans every push and pull request (`.github/workflows/gitleaks.yml`).
 - CodeQL (`.github/workflows/codeql.yml`) analyzes the TypeScript, JavaScript and GitHub Actions code on pushes and pull requests to `dev`, `stg` and `main`, and weekly. Results appear under Security > Code scanning.
 - Dependency updates are manual. Run `npm outdated` and `npm audit` periodically; `check-audit.mjs` gates CI on production advisories. npm major versions are migrated by hand in their own pull request (see [`ROADMAP.md`](./ROADMAP.md)).
-- Reusable workflows come from the public repository `lumina-w/agents`, pinned to a tag. First-party actions are pinned to a major version tag.
+- Reusable workflows come from the public repository `lumina-w/engineering-standards`, pinned to a tag. First-party actions are pinned to a major version tag.
 - `scripts/check-security-txt.mjs` runs in CI (`npm run security-txt:check`): it fails when `security.txt` has expired and warns during the last 60 days.
 - Secrets live only in Vercel and GitHub settings. `.env` is ignored by git; `.env.example` documents the names without values.
 - Links that open a new tab get `rel="noopener noreferrer"` (`Button` and `TextLink`).
