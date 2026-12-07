@@ -23,7 +23,7 @@ What is pending in the portfolio. Items marked "Decision" need the owner. Pendin
 
 ## Alineación de marca con Instagram (pendiente)
 
-Alinear la web con el perfil de Instagram y TikTok (`@wavival_dev`).
+Alinear la web con el perfil de Instagram (`@wavival`) y TikTok (`@wavival_dev`).
 
 - [ ] Titular sin cambios: se mantiene la propuesta de valor "Ayudo a emprendedores a ahorrar tiempo y vender más con software y marketing digital" (EN: "I help entrepreneurs save time and sell more with software and digital marketing").
 - [ ] Reemplazar "creadora de contenido" por "estratega digital" (EN: "content creator" por "digital strategist") en todo el sitio, ES y EN. La identidad principal sigue siendo "desarrolladora de software". Fórmula: "desarrolladora de software y estratega digital".
