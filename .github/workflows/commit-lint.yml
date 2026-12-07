@@ -1,7 +1,7 @@
 name: Commit lint
 
-# Thin caller. Logic in lumina-w/agents (shared-commitlint.yml).
-# lumina-w/agents must stay public: GitHub does not let a repo outside an
+# Thin caller. Logic in lumina-w/engineering-standards (shared-commitlint.yml).
+# lumina-w/engineering-standards must stay public: GitHub does not let a repo outside an
 # organization call that organization's private repos' reusable workflows.
 # It also runs on pull requests: a merge made by auto-merge-dev.yml pushes with
 # the Actions token, which starts no workflow, so the head of dev never got this
@@ -18,6 +18,8 @@ permissions:
 
 jobs:
   commitlint:
-    uses: lumina-w/agents/.github/workflows/shared-commitlint.yml@v4
+    uses: lumina-w/engineering-standards/.github/workflows/shared-commitlint.yml@v1.11.2
     with:
+      runner-label: ubuntu-latest
       config-file: commitlint.config.cjs
+      install-dependencies: true

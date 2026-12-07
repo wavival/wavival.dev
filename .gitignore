@@ -38,9 +38,12 @@ ehthumbs.db
 .idea/
 .editorconfig
 
-# local AI-assistant configuration and workflow instructions
-.agents/
-.claude/
+# local AI-assistant configuration and workflow instructions, except the
+# engineering-standards copies every repo carries
+.agents/*
+!.agents/agent-standard.md
+.claude/*
+!.claude/shared-git-flow.md
 .codex/
 
 # TypeScript build info

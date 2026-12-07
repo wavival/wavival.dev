@@ -1,0 +1,25 @@
+name: Product quality gate
+
+# The single required check of the product CI (`ci / gate` in
+# lumina-w/engineering-standards rules/flow.json): it passes only when every
+# job of ci.yml passed.
+on:
+  workflow_call:
+    inputs:
+      quality-result:
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all quality checks
+        env:
+          QUALITY_RESULT: ${{ inputs.quality-result }}
+        run: |
+          test "$QUALITY_RESULT" = success

@@ -1,27 +1,18 @@
-name: auto-merge-dev
+name: Auto-merge into dev
 
+# Thin caller. Logic in lumina-w/engineering-standards (automerge-dev.yml).
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [dev]
+  pull_request:
+    types: [opened, reopened, ready_for_review]
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
-  enable-auto-merge:
-    name: enable-auto-merge
-    if: >
-      !github.event.pull_request.draft &&
-      (startsWith(github.event.pull_request.head.ref, 'feature/') ||
-       startsWith(github.event.pull_request.head.ref, 'fix/') ||
-       startsWith(github.event.pull_request.head.ref, 'chore/'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Enable auto merge on dev PR
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge "$PR_URL" --auto --merge --delete-branch
+  enable:
+    uses: lumina-w/engineering-standards/.github/workflows/automerge-dev.yml@v1.11.2
+    # Passed by name: `secrets: inherit` only reaches reusable workflows of the
+    # same organization, and this repo lives in a personal account.
+    secrets:
+      AUTOMERGE_APP_PRIVATE_KEY: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
+    with:
+      runner-label: ubuntu-latest

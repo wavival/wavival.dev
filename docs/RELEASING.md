@@ -14,7 +14,7 @@ of `lumina-w/dev-standards`. Only what is specific to this repo is here.
 - **Version file:** `package.json` (and `package-lock.json`). Its version must
   equal the tag.
 - **Workflow:** `.github/workflows/release.yml`, which calls `shared-release.yml`
-  of `lumina-w/agents` on a GitHub-hosted runner. Run it from the Actions tab,
+  of `lumina-w/engineering-standards` on a GitHub-hosted runner. Run it from the Actions tab,
   `Release`, `Run workflow`. It runs from `dev` (the default branch) but always
   checks out `main`.
 - **Existing tags:** `v1.0.0`, `v2.0.0`, `v3.0.0`, `v3.1.0`, `v4.0.0` and `v5.0.0`.

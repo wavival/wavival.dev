@@ -8,7 +8,8 @@ How work is done in this repository. Operational rules for agents are in [`../AG
 
 - Flow: `feature/*`, `fix/*` or `chore/*` into `dev`, then `dev` into `stg`, then `stg` into `main`. Promotions use merge commits, `stg` into `main` is merged only by the owner, and nothing is pushed to the protected branches.
 - Start every task from an up-to-date `dev`, one branch and one pull request per task.
-- Pull requests into `dev` merge automatically (`auto-merge-dev.yml`) once the required checks pass. Merged branches are deleted by `delete-merged-branches.yml`, every 12 hours or on demand with its `dry_run` input; it skips protected branches, branches with an open pull request and branches whose tip moved past the merged head. Only `feature/*`, `fix/*` and `chore/*` branches get auto-merge.
+- Pull requests into `dev` merge automatically (`auto-merge-dev.yml`, through the automerge App) once the required checks pass; one that changes `.github/workflows/`, `.github/actions/` or `.github/CODEOWNERS` also waits for the owner's review. `promote-dev-to-stg.yml` promotes `dev` to `stg` every day. Merged branches are deleted by `delete-merged-branches.yml`, every 12 hours or on demand with its `dry_run` input; it skips protected branches, branches with an open pull request and branches whose tip moved past the merged head.
+- The workflows come from `lumina-w/engineering-standards`, pinned to a tag; this repo stays in the personal account and is listed under `personal_repos` there, so repo-sync applies its branch protection and copies the shared secrets. Callers pass secrets by name, never with `secrets: inherit`.
 - The pull request base is validated (`validate-pr-base.yml`).
 - A promotion head can be a branch whose tree is identical to the base side when a direct head would be reported as behind; it is checked with `git diff --quiet`.
 
@@ -16,7 +17,7 @@ How work is done in this repository. Operational rules for agents are in [`../AG
 
 - Conventional Commits, `type(scope): message`, scope required. Scopes: `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`, `tests`, `security`, `deps`, `core`, `seo`, `a11y` (`commitlint.config.cjs`).
 - Plain ASCII punctuation: no em dashes, en dashes or decorative icons in text, buttons and links.
-- Hooks: `pre-commit` runs `lint-staged` (ESLint and Prettier on staged files); `commit-msg` runs commitlint, then `~/.claude/git-hooks/commit-msg` when that executable exists on the machine. In CI, `commit-lint.yml` checks commit messages on every push and on every pull request into `dev`, `stg` or `main`. The pull request run matters for promotions: a merge made by `auto-merge-dev.yml` pushes with the Actions token, which starts no workflow, so without it the head of `dev` has no commit lint check and the `dev` to `stg` pull request cannot merge.
+- Hooks: `pre-commit` runs `lint-staged` (ESLint and Prettier on staged files); `commit-msg` runs commitlint, then `~/.claude/git-hooks/commit-msg` when that executable exists on the machine. In CI, `commit-lint.yml` checks commit messages on every push and on every pull request into `dev`, `stg` or `main`. The pull request run keeps a commit lint check on the head of `dev` for the `dev` to `stg` pull request.
 
 ## Code
 
@@ -48,7 +49,7 @@ npm test
 
 ## CI
 
-`ci.yml` runs on pushes and pull requests to `dev`, `stg` and `main`. It has four jobs: `quality` (audit, `security.txt` expiry, format, lint, type check, build, CSP and CSS checks), `tests` (Playwright against a production preview on port 4329), `lighthouse` and `links`. Pull requests also run the title check, the base check and Gitleaks; Gitleaks and commit lint also run on every push. `codeql.yml` (CodeQL for TypeScript, JavaScript and workflows) runs on the same branches and weekly. Dependencies are updated by hand: npm major versions are migrated in their own pull request, and when an update changes how Prettier formats files, run `npm run format` in the same pull request. Do not merge or promote while a required check is failing, pending, cancelled, skipped or unavailable.
+`ci.yml` runs on pushes and pull requests to `dev`, `stg` and `main`. It has four jobs: `quality` (audit, `security.txt` expiry, format, lint, type check, build, CSP and CSS checks), `tests` (Playwright against a production preview on port 4329), `lighthouse` and `links`, plus `ci / gate` (`product-ci.yml`), which passes only when all four passed. Pull requests also run the title check, the base check and Gitleaks; Gitleaks and commit lint also run on every push. `codeql.yml` (CodeQL for TypeScript, JavaScript and workflows) runs on the same branches and weekly. Dependencies are updated by hand: npm major versions are migrated in their own pull request, and when an update changes how Prettier formats files, run `npm run format` in the same pull request. Do not merge or promote while a required check is failing, pending, cancelled, skipped or unavailable.
 
 ## Documentation
 
