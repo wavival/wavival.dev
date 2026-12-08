@@ -57,7 +57,7 @@ test.describe("mobile menu", () => {
       const social = menu.locator("[data-social-links] a.icon-btn");
       expect(await social.evaluateAll((links) => links.map((a) => a.getAttribute("href")))).toEqual(
         [
-          "https://instagram.com/wavival_dev",
+          "https://instagram.com/wavival",
           "https://www.tiktok.com/@wavival_dev",
           "https://linkedin.com/in/wavival",
         ]

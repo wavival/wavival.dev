@@ -39,7 +39,7 @@ const WHATSAPP_PAGES = {
 
 /** Icon row of the about pages; Blog W sits before it as a secondary text button. */
 const ABOUT_SOCIAL_ORDER = [
-  "https://instagram.com/wavival_dev",
+  "https://instagram.com/wavival",
   "https://www.tiktok.com/@wavival_dev",
   "https://linkedin.com/in/wavival",
   "https://github.com/wavival",
@@ -116,7 +116,7 @@ test.describe("positioning of the 2026 plan", () => {
     }) => {
       await page.goto(home.path);
       const footer = page.locator("footer");
-      await expect(footer.locator('a[href="https://instagram.com/wavival_dev"]')).toHaveCount(1);
+      await expect(footer.locator('a[href="https://instagram.com/wavival"]')).toHaveCount(1);
       await expect(footer.locator('a[href="https://github.com/wavival"]')).toHaveCount(1);
       await expect(footer.locator('a[href="https://linkedin.com/in/wavival"]')).toHaveCount(1);
       const tiktok = footer.locator('a[href="https://www.tiktok.com/@wavival_dev"]');
@@ -125,7 +125,7 @@ test.describe("positioning of the 2026 plan", () => {
         .locator("a.icon-btn")
         .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
       expect(order).toEqual([
-        "https://instagram.com/wavival_dev",
+        "https://instagram.com/wavival",
         "https://www.tiktok.com/@wavival_dev",
         "https://linkedin.com/in/wavival",
         "https://github.com/wavival",
@@ -147,7 +147,7 @@ test.describe("positioning of the 2026 plan", () => {
         .locator("#hero a.icon-btn")
         .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
       expect(order).toEqual([
-        "https://instagram.com/wavival_dev",
+        "https://instagram.com/wavival",
         "https://www.tiktok.com/@wavival_dev",
         "https://linkedin.com/in/wavival",
       ]);
@@ -162,7 +162,7 @@ test.describe("positioning of the 2026 plan", () => {
         .locator("a.icon-btn")
         .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
       expect(order).toEqual([
-        "https://instagram.com/wavival_dev",
+        "https://instagram.com/wavival",
         "https://www.tiktok.com/@wavival_dev",
         "https://linkedin.com/in/wavival",
       ]);

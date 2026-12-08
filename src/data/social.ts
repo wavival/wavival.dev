@@ -30,8 +30,8 @@ export const SOCIAL_PROFILES: Record<
   { href: string; label: Record<Lang, string>; handle?: string }
 > = {
   instagram: {
-    href: "https://instagram.com/wavival_dev",
-    handle: "@wavival_dev",
+    href: "https://instagram.com/wavival",
+    handle: "@wavival",
     label: { es: "Instagram de Valentina Ramírez", en: "Valentina Ramírez on Instagram" },
   },
   tiktok: {

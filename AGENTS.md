@@ -4,6 +4,17 @@
 
 Operational rules for agents modifying this repository.
 
+## Mandatory standard
+
+Before any change, read `.agents/agent-standard.md` and follow it. It is the
+Lúmina W agent standard, a byte-for-byte copy of `docs/agent-standard.md` in
+`lumina-w/engineering-standards`: branches, commits, verification, collision
+checks, pull requests, merging limits and documentation. Never edit the copy
+here; change the canonical file and recopy it. This file adds only what is
+specific to this repository and wins over the standard where they overlap.
+
+The git flow of this repo is in `.claude/shared-git-flow.md`.
+
 ## Scope
 
 - Change only what the requested task requires.

@@ -137,3 +137,10 @@ jobs:
 
       - name: Check internal links
         run: npm run links
+
+  ci:
+    needs: [quality, tests, lighthouse, links]
+    if: always()
+    uses: ./.github/workflows/product-ci.yml
+    with:
+      quality-result: ${{ (needs.quality.result == 'success' && needs.tests.result == 'success' && needs.lighthouse.result == 'success' && needs.links.result == 'success') && 'success' || 'failure' }}

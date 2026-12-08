@@ -1,9 +1,9 @@
 name: Release
 
-# Thin caller. The logic lives once in lumina-w/agents (shared-release.yml) and
-# implements the release standard of lumina-w/dev-standards. Run it by hand from
+# Thin caller. The logic lives once in lumina-w/engineering-standards (shared-release.yml) and
+# implements the release standard. Run it by hand from
 # the Actions tab; it always checks out main. See docs/RELEASING.md.
-# lumina-w/agents must stay public: GitHub does not let a repo outside an
+# lumina-w/engineering-standards must stay public: GitHub does not let a repo outside an
 # organization call that organization's private repos' reusable workflows.
 on:
   workflow_dispatch:
@@ -25,10 +25,11 @@ permissions: {}
 
 jobs:
   release:
-    uses: lumina-w/agents/.github/workflows/shared-release.yml@v4
+    uses: lumina-w/engineering-standards/.github/workflows/shared-release.yml@v1.11.3
     permissions:
       contents: write
     with:
+      runner-label: ubuntu-latest
       version: ${{ inputs.version }}
       prerelease: ${{ inputs.prerelease }}
       dry-run: ${{ inputs.dry-run }}

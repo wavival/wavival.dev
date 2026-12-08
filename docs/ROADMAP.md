@@ -23,7 +23,7 @@ What is pending in the portfolio. Items marked "Decision" need the owner. Pendin
 
 ## Alineación de marca con Instagram (pendiente)
 
-Alinear la web con el perfil de Instagram y TikTok (`@wavival_dev`).
+Alinear la web con el perfil de Instagram (`@wavival`) y TikTok (`@wavival_dev`).
 
 - [ ] Titular sin cambios: se mantiene la propuesta de valor "Ayudo a emprendedores a ahorrar tiempo y vender más con software y marketing digital" (EN: "I help entrepreneurs save time and sell more with software and digital marketing").
 - [ ] Reemplazar "creadora de contenido" por "estratega digital" (EN: "content creator" por "digital strategist") en todo el sitio, ES y EN. La identidad principal sigue siendo "desarrolladora de software". Fórmula: "desarrolladora de software y estratega digital".
@@ -43,7 +43,7 @@ Alinear la web con el perfil de Instagram y TikTok (`@wavival_dev`).
 - [ ] Currency middleware: Playwright exercises `middleware.ts` as a function and the built pages, not Vercel's edge. On the first preview deployment check the three cases listed in `docs/security.md` ("Settings that live outside the repository"), and that view-transition navigations keep the COP variant.
 - [ ] Check the GitHub and Vercel settings listed in `docs/security.md` ("Settings that live outside the repository"): branch protection with required checks, secret scanning with push protection, code scanning. Nothing in the repository can verify them.
 - [ ] After the first CodeQL run, review the findings under Security > Code scanning and fix or dismiss each one with a reason.
-- [ ] Pin GitHub Actions (and the `lumina-w/agents` workflows) to commit SHAs instead of tags. Bump the pins by hand.
+- [ ] Pin GitHub Actions (and the `lumina-w/engineering-standards` workflows) to commit SHAs instead of tags. Bump the pins by hand.
 - [ ] Alert on repeated function errors (Vercel log drain or alert) so a failing Brevo key or a failing Supabase insert is noticed before a lead is lost.
 - [ ] Lead retention: `/privacidad` promises that leads of people who do not become clients are deleted 24 months after the last contact. No job does it yet; delete the `wavival` rows of `public.leads` whose `contacted_at` (or `created_at` when never contacted) is older than 24 months and whose `status` is not `won`, by hand or with a scheduled function, after the first anniversary of the form (2027-11).
 - [ ] Supabase keepalive: `api/keepalive.ts` runs every three days through Vercel Cron so the Free project is not paused. After the first deployment check Vercel > Cron Jobs for the runs and that `CRON_SECRET` is set.
