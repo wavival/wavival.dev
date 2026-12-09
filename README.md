@@ -58,7 +58,7 @@ cp .env.example .env
 npm run dev
 ```
 
-The development server runs at `http://localhost:4321`.
+The development server runs at `http://wavival-dev.localhost:4328`.
 
 ### Environment variables
 
@@ -81,7 +81,7 @@ Set the variables in the Vercel project settings, not in the repository. The `PU
 
 | Command                      | Purpose                                                           |
 | ---------------------------- | ----------------------------------------------------------------- |
-| `npm run dev`                | Starts Astro with HMR on port 4321.                               |
+| `npm run dev`                | Starts Astro with HMR on port 4328.                               |
 | `npm run build`              | Builds the static site into `dist/`.                              |
 | `npm run preview`            | Serves the production build locally.                              |
 | `npm run check`              | Runs Astro diagnostics and type checks.                           |

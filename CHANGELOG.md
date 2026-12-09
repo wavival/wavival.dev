@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Local development runs on a fixed host and port: `npm run dev` serves `http://wavival-dev.localhost:4328` (`--strictPort`), Playwright uses `http://wavival-dev.localhost:4329`, and `microfrontends.json` points the local apps to 4328 (wavival.dev) and 3002 (NullBreach). The quote function (`api/quote.ts`) accepts `http://wavival-dev.localhost` as a local origin, documented in `docs/security.md` and covered by `tests/quote-api.spec.ts`.
 - CodeQL (`codeql.yml`) runs through the shared `shared-codeql.yml` of `lumina-w/engineering-standards` v1.11.2, same languages, branches and weekly schedule, still blocking.
 - Adopted `lumina-w/engineering-standards` v1.11.2: the callers of commit lint, PR title, PR base, Gitleaks, merged branch cleanup and release moved off `lumina-w/agents@v4`, auto-merge into `dev` now uses the shared `automerge-dev.yml` with the automerge App, `ci.yml` reports the `ci / gate` check through `product-ci.yml`, `promote-dev-to-stg.yml` promotes `dev` to `stg` every day, `.github/CODEOWNERS` follows the standard template, and the repo carries `.agents/agent-standard.md` and `.claude/shared-git-flow.md`, imported from `AGENTS.md` and `CLAUDE.md`.
 - The Instagram handle is now `@wavival` (`https://instagram.com/wavival`, was `wavival_dev`) in `SocialLinks` (`src/data/social.ts`), the JSON-LD `sameAs`, `llms.txt`, `llms-full.txt`, the README badge, `docs/brand.md`, `docs/commercial.md` and `docs/ROADMAP.md`. TikTok stays `@wavival_dev`.

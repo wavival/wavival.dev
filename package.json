@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host 127.0.0.1 --port 4328 --strictPort",
     "build": "astro build",
     "preview": "astro preview --ignore-lock --host 127.0.0.1",
     "astro": "astro",

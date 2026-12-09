@@ -5,7 +5,7 @@
     "wavival-dev": {
       "development": {
         "fallback": "wavival-dev.vercel.app",
-        "local": 4321
+        "local": 4328
       }
     },
     "nullbreach": {
@@ -17,7 +17,7 @@
       ],
       "development": {
         "fallback": "nullbreach-wavivals-projects.vercel.app",
-        "local": 3000
+        "local": 3002
       }
     }
   }
