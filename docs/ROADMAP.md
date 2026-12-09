@@ -77,3 +77,7 @@ Alinear la web con el perfil de Instagram (`@wavival`) y TikTok (`@wavival_dev`)
 - [ ] Later: a chatbot powered by Claude on the site. Not started and left out of the release promoted to production on 2026-11-10 by the owner's decision; scope, data handling and its effect on the CSP are still to be defined. Its launcher goes in the slot reserved between the back-to-top button and WhatsApp in `FloatingActions.astro`.
 
 ## Quality and docs
+
+## Brand icons
+
+- [ ] **Regenerate the PWA icons and favicons from the brand master**: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `favicon.ico` (today 16 px only; make it 16, 32 and 48 px). Add `favicon-16.png` and `favicon-32.png` with their `<link rel="icon">` in `src/layouts/Layout.astro`, and the square brand logo (`public/brand/wavival-logo.png` and `.webp`). The change is on the branch `chore/refresh-brand-icons` (pushed, no pull request yet). Depends on: the owner.
