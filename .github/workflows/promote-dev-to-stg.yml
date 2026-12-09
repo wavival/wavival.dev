@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   promote:
-    uses: lumina-w/engineering-standards/.github/workflows/shared-promote-dev-to-stg.yml@v3.0.2
+    uses: lumina-w/engineering-standards/.github/workflows/shared-promote-dev-to-stg.yml@v3.0.3
     with:
       runner-label: ubuntu-latest
     secrets:
