@@ -28,7 +28,7 @@ const PRODUCT = "wavival";
 // platform variables, so a preview deployment accepts its own form and nothing else.
 // QUOTE_ALLOWED_HOSTS (comma-separated hosts) covers any other domain, such as a staging one.
 const SITE_HOSTS = ["wavival.dev", "www.wavival.dev"];
-const LOCAL_HOSTS = ["localhost", "127.0.0.1"];
+const LOCAL_HOSTS = ["localhost", "127.0.0.1", "wavival-dev.localhost"];
 const MAX_BODY_BYTES = 20_000;
 const MAX_USER_AGENT = 512;
 const MAX_SOURCE = 200;

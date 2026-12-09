@@ -480,6 +480,7 @@ test.describe("quote api request checks", () => {
         "https://www.wavival.dev",
         "https://wavival.dev",
         "http://localhost:4329",
+        "http://wavival-dev.localhost:4328",
       ]) {
         expect((await post(valid, { origin })).status, origin).toBe(201);
       }

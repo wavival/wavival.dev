@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: "http://localhost:4329",
+    baseURL: "http://wavival-dev.localhost:4329",
     trace: "on-first-retry",
   },
   projects: [
@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run preview -- --port 4329",
-    url: "http://localhost:4329",
+    url: "http://wavival-dev.localhost:4329",
     reuseExistingServer: false,
     timeout: 120_000,
   },
