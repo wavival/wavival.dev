@@ -19,7 +19,7 @@ jobs:
   # No matrix: branch protection on dev requires the exact check name
   # "analyze / analyze", and a matrix job reports "analyze (<language>) / analyze".
   analyze:
-    uses: lumina-w/engineering-standards/.github/workflows/shared-codeql.yml@v3.0.2
+    uses: lumina-w/engineering-standards/.github/workflows/shared-codeql.yml@v3.0.4
     permissions:
       security-events: write
       actions: read
@@ -30,7 +30,7 @@ jobs:
       blocking: true
 
   analyze-actions:
-    uses: lumina-w/engineering-standards/.github/workflows/shared-codeql.yml@v3.0.2
+    uses: lumina-w/engineering-standards/.github/workflows/shared-codeql.yml@v3.0.4
     permissions:
       security-events: write
       actions: read
