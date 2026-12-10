@@ -21,12 +21,12 @@ What is pending in the portfolio. Items marked "Decision" need the owner. Pendin
 - [ ] Pricing review: the COP and USD lists in `src/data/pricing.ts` are independent (no exchange rate) and are reviewed every January.
 - [x] Decision (resolved 2026-11-09): the removed CV files keep their permanent redirects in `vercel.json`, each to the about page in its own language: `/cv_valentina_ramirez_es.pdf` to `/sobre-mi` and `/cv_valentina_ramirez_en.pdf` to `/en/about`. `tests/redirects.spec.ts` checks both.
 
-## Alineación de marca con Instagram (pendiente)
+## Alineación de marca con Instagram
 
 Alinear la web con el perfil de Instagram (`@wavival`) y TikTok (`@wavival_dev`).
 
-- [ ] Titular sin cambios: se mantiene la propuesta de valor "Ayudo a emprendedores a ahorrar tiempo y vender más con software y marketing digital" (EN: "I help entrepreneurs save time and sell more with software and digital marketing").
-- [ ] Reemplazar "creadora de contenido" por "estratega digital" (EN: "content creator" por "digital strategist") en todo el sitio, ES y EN. La identidad principal sigue siendo "desarrolladora de software". Fórmula: "desarrolladora de software y estratega digital".
+- [x] Titular sin cambios (resuelto 2026-11-10): se mantiene la propuesta de valor "Ayudo a emprendedores a ahorrar tiempo y vender más con software y marketing digital" (EN: "I help entrepreneurs save time and sell more with software and digital marketing").
+- [x] Reemplazar "creadora de contenido" por "estratega digital" (EN: "content creator" por "digital strategist") en todo el sitio, ES y EN. La identidad principal sigue siendo "desarrolladora de software". Fórmula: "desarrolladora de software y estratega digital". Resuelto 2026-11-10: lead del hero, línea "Marketing y contenido" de las páginas sobre mí, grupo "Marketing y contenido" de herramientas, `docs/brand.md`, `docs/commercial.md` y `tests/positioning.spec.ts`.
 - [ ] Decision: agregar un segundo público, los creadores de contenido (estrategia digital y marketing para creadores), sin quitar a los emprendedores como público principal. Pendiente de definir con Valentina: dónde aparece (home, `/servicios`, cliente ideal, `/cotizar`), qué servicios y precios aplican y los textos ES/EN. No se proponen ni redactan textos todavía.
 - [ ] Alinear los textos con la bio actual de Instagram (2026-11-10):
   - Nombre: "Valentina Ramírez | Tu parcera programadora y estratega digital".
@@ -77,3 +77,7 @@ Alinear la web con el perfil de Instagram (`@wavival`) y TikTok (`@wavival_dev`)
 - [ ] Later: a chatbot powered by Claude on the site. Not started and left out of the release promoted to production on 2026-11-10 by the owner's decision; scope, data handling and its effect on the CSP are still to be defined. Its launcher goes in the slot reserved between the back-to-top button and WhatsApp in `FloatingActions.astro`.
 
 ## Quality and docs
+
+## Brand icons
+
+- [ ] **Regenerate the PWA icons and favicons from the brand master**: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `favicon.ico` (today 16 px only; make it 16, 32 and 48 px). Add `favicon-16.png` and `favicon-32.png` with their `<link rel="icon">` in `src/layouts/Layout.astro`, and the square brand logo (`public/brand/wavival-logo.png` and `.webp`). The change is on the branch `chore/refresh-brand-icons` (pushed, no pull request yet). Depends on: the owner.
